@@ -11,16 +11,18 @@ Przekwalifikowuję się z międzynarodowej spedycji (10 lat doświadczenia) i uc
 - Suricata (IDS/IPS)
 - Windows (źródło zdarzeń do analizy)
 - Wireshark, Nmap
+- VirusTotal (weryfikacja plików i adresów URL)
 - Python (analiza logów)
 
 ## Zakres
 
 - Analiza zdarzeń Windows w Wazuh (Event ID 4624, 4625, 4672, 4688, 4104, 8224)
 - Korelacja zdarzeń logowania
-- Analiza procesów: Command Line, Parent Process, Process Tree
+- Analiza procesów: Command Line, Parent Process, Process Tree, śledztwo w sprawie procesów Windows
 - PowerShell Script Block Logging i mapowanie na MITRE ATT&CK
 - Analiza ruchu sieciowego i wykrywanie skanowania portów
 - Wykrywanie zagrożeń sieciowych: Suricata + Wazuh
+- Analiza phishingu i weryfikacja w VirusTotal
 - Automatyzacja analizy logów w Pythonie
 - Podstawy oceny bezpieczeństwa systemu Linux
 
@@ -28,10 +30,10 @@ Przekwalifikowuję się z międzynarodowej spedycji (10 lat doświadczenia) i uc
 
 | Nr | Temat | Narzędzia |
 |----|-------|-----------|
-| Ex. 1 | Mini analiza incydentu (logi Linux + Nmap) | Linux, Nmap |
-| Ex. 2 | Network Conversations – analiza rozmów sieciowych | Wireshark |
-| Ex. 3 | Wykrywanie skanowania portów | Nmap, Wireshark |
-| Ex. 4 | SIEM Fundamentals – laboratorium analityka SOC | Wazuh |
+| Day 1 | Mini analiza incydentu (logi Linux + Nmap) | Linux, Nmap |
+| Day 2 | Network Conversations – analiza rozmów sieciowych | Wireshark |
+| Day 3 | Wykrywanie skanowania portów | Nmap, Wireshark |
+| Day 4 | SIEM Fundamentals – laboratorium analityka SOC | Wazuh |
 | Ex. 1 | Event ID 4624 – udane logowanie | Wazuh |
 | Ex. 2 | Event ID 4672 – uprawnienia specjalne | Wazuh |
 | Ex. 3 | Event ID 8224 – VSS | Wazuh |
@@ -46,6 +48,8 @@ Przekwalifikowuję się z międzynarodowej spedycji (10 lat doświadczenia) i uc
 | Ex. 12 | Process Chain Analysis: PowerShell → cmd.exe → whoami.exe | Wazuh |
 | Ex. 13 | Network Traffic Analysis | Wireshark |
 | Ex. 14 | Network Threat Detection | Suricata, Wazuh |
+| Ex. 15 | Windows Process Investigation | Wazuh |
+| Ex. 16 | Analiza phishingu i weryfikacja w VirusTotal (SOC L1) | VirusTotal |
 
 ## Jak analizuję zdarzenie
 
