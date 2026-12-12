@@ -50,6 +50,7 @@ Przekwalifikowuję się z międzynarodowej spedycji (10 lat doświadczenia) i uc
 | Ex. 14 | Network Threat Detection | Suricata, Wazuh |
 | Ex. 15 | Windows Process Investigation | Wazuh |
 | Ex. 16 | Analiza phishingu i weryfikacja w VirusTotal (SOC L1) | VirusTotal |
+| Ex. 17 | Windows Task Scheduler | Windows |
 
 ## Jak analizuję zdarzenie
 
