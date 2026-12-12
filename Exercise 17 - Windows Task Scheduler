@@ -1,0 +1,167 @@
+# Windows Task Scheduler – Laboratorium SOC
+
+## 1. Cel ćwiczenia
+
+Celem ćwiczenia było przeprowadzenie analizy Harmonogramu zadań Windows (Windows Task Scheduler) z perspektywy analityka SOC.
+
+Ćwiczenie obejmowało:
+- Identyfikację zaplanowanych zadań za pomocą PowerShell.
+- Analizę konfiguracji zadań i wykonywanych przez nie akcji.
+- Ręczne uruchomienie zaplanowanego zadania.
+- Włączenie rejestrowania zdarzeń Harmonogramu zadań.
+- Analizę dzienników zdarzeń Windows.
+- Identyfikację i interpretację zdarzeń związanych z wykonywaniem zadań.
+
+## 2. Środowisko laboratoryjne
+
+- System operacyjny: Windows (Windows-Lab)
+- Wirtualizacja: Oracle VirtualBox
+- Narzędzie: Windows PowerShell (Administrator)
+- Narzędzie: Podgląd zdarzeń Windows (Event Viewer)
+- Komponent: Windows Task Scheduler
+
+## 3. Identyfikacja zaplanowanego zadania
+
+Do wyszukania zadania laboratoryjnego wykorzystano następujące polecenie PowerShell:
+
+```powershell
+Get-ScheduledTask | Where-Object {
+    $_.Actions.Execute -like "*notepad.exe*"
+} | Format-List TaskName, TaskPath, State, Actions
+```
+
+Zidentyfikowane zadanie:
+
+| Parametr | Wartość |
+|---|---|
+| Nazwa zadania | SOC-Lab-Test |
+| Ścieżka zadania | \ |
+| Stan | Ready |
+| Program wykonywalny | notepad.exe |
+
+## 4. Analiza konfiguracji zadania
+
+Konfigurację zadania sprawdzono za pomocą polecenia:
+
+```powershell
+Get-ScheduledTask -TaskName "SOC-Lab-Test" | Select-Object -ExpandProperty Actions | Format-List *
+```
+
+Zidentyfikowane parametry:
+
+- Execute: notepad.exe
+- Arguments: puste
+- WorkingDirectory: puste
+
+Zadanie zostało skonfigurowane do uruchamiania systemowego programu Notatnik Windows.
+
+## 5. Ręczne uruchomienie zadania
+
+Do ręcznego uruchomienia zadania wykorzystano polecenie:
+
+```powershell
+Start-ScheduledTask -TaskName "SOC-Lab-Test"
+```
+
+**Wynik:** Notatnik Windows uruchomił się poprawnie.
+
+Potwierdzono w ten sposób, że zadanie może wykonać skonfigurowaną akcję.
+
+## 6. Analiza dzienników zdarzeń Windows
+
+Do analizy wykorzystano narzędzie Podgląd zdarzeń Windows (Event Viewer).
+
+Ścieżka do dziennika:
+
+`Dzienniki aplikacji i usług → Microsoft → Windows → TaskScheduler → Działania`
+
+Początkowo dziennik operacyjny nie zawierał żadnych zdarzeń. Rejestrowanie zostało ręcznie włączone w Podglądzie zdarzeń.
+
+Po ponownym uruchomieniu zadania pojawiły się nowe wpisy w dzienniku.
+
+### Analizowane identyfikatory zdarzeń (Event ID)
+
+| Event ID | Opis | Zaobserwowane działanie |
+|---|---|---|
+| 100 | Rozpoczęcie zadania | Rozpoczęcie wykonywania zadania |
+| 102 | Zakończenie zadania | Potwierdzenie zakończenia zadania |
+| 200 | Rozpoczęcie akcji | Rozpoczęcie wykonywania akcji |
+| 201 | Zakończenie akcji | Zakończenie wykonywania akcji |
+| 325 | TaskInstanceQueued | Umieszczenie instancji zadania w kolejce |
+
+### Zdarzenie 201 – zakończenie wykonywania akcji
+
+Szczegóły zdarzenia potwierdziły:
+
+| Parametr | Wartość |
+|---|---|
+| TaskName | \SOC-Lab-Test |
+| ActionName | notepad.exe |
+| ResultCode | 0 |
+
+Kod ResultCode równy 0 oznacza pomyślne zakończenie akcji.
+
+### Zdarzenie 102 – zakończenie zadania
+
+W szczegółach zdarzenia potwierdzono:
+
+- TaskName: \SOC-Lab-Test
+- UserContext: DESKTOP-451GK4H\Remigiusz
+
+Komunikat systemowy informował o pomyślnym zakończeniu zadania.
+
+### Zdarzenie 325 – TaskInstanceQueued
+
+W danych zdarzenia zidentyfikowano:
+
+- TaskName: \SOC-Lab-Test
+- QueuedTaskInstanceId: unikalny identyfikator instancji zadania.
+
+Zdarzenie zostało wyświetlone jako ostrzeżenie. Dostępne dane potwierdziły umieszczenie instancji zadania w kolejce. Dokładna przyczyna pojawienia się ostrzeżenia nie została ustalona podczas ćwiczenia.
+
+## 7. Dodatkowa weryfikacja po aktualizacji Windows
+
+Po aktualizacji i ponownym uruchomieniu systemu sprawdzono, czy zadanie nadal istnieje.
+
+Wykorzystano polecenie:
+
+```powershell
+Get-ScheduledTask -TaskName "SOC-Lab-Test"
+```
+
+Wynik:
+
+`State: Ready`
+
+Potwierdzono, że zadanie nadal było zarejestrowane w systemie po restarcie Windows.
+
+## 8. Zdobyte umiejętności
+
+Podczas ćwiczenia przeprowadzono praktyczne zadania związane z:
+
+- Administracją Windows PowerShell.
+- Analizą Harmonogramu zadań Windows.
+- Weryfikacją konfiguracji zaplanowanych zadań.
+- Ręcznym uruchamianiem zadań.
+- Obsługą Podglądu zdarzeń Windows.
+- Konfiguracją rejestrowania zdarzeń operacyjnych.
+- Identyfikacją i analizą Event ID.
+- Podstawową analizą aktywności wykonywanej w systemie Windows.
+
+## 9. Podsumowanie i wnioski
+
+Ćwiczenie pokazało, w jaki sposób analityk SOC może badać zaplanowane zadania w systemie Windows oraz analizować ślady ich wykonywania w dziennikach zdarzeń.
+
+Podczas analizy potwierdzono, że:
+
+1. Zadanie SOC-Lab-Test istniało w Harmonogramie zadań Windows.
+2. Skonfigurowaną akcją było uruchomienie programu notepad.exe.
+3. Ręczne uruchomienie zadania zakończyło się otwarciem Notatnika.
+4. Podgląd zdarzeń zarejestrował aktywność związaną z wykonywaniem zadania.
+5. Zdarzenie 201 potwierdziło pomyślne zakończenie akcji (ResultCode = 0).
+6. Zdarzenie 102 potwierdziło pomyślne zakończenie zadania.
+7. Zadanie pozostało zarejestrowane w systemie po ponownym uruchomieniu Windows.
+
+Ćwiczenie pozwoliło zdobyć praktyczne doświadczenie w analizie zaplanowanych zadań oraz interpretacji dzienników zdarzeń Windows.
+
+**Zakres nieprzeprowadzonych testów:** Nie wykonano korelacji z dziennikiem Windows Security ani analizy zdarzeń tworzenia procesów. Są to możliwe kierunki dalszej nauki i rozbudowy laboratorium.
